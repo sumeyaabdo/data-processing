@@ -36,6 +36,16 @@ public class Program {
         for (Person person : matches) {
             System.out.println(person.getFirstName() + " " + person.getLastName());
         }
+
+        int totalAge = 0;
+
+        for (Person person : people) {
+            totalAge += person.getAge();
+        }
+
+        double averageAge = (double) totalAge / people.size();
+
+        System.out.println("Average age: " + averageAge);
     }
 
 }
