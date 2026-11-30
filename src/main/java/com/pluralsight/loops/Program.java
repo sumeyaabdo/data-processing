@@ -18,6 +18,24 @@ public class Program {
         people.add(new Person("Daniel", "Anderson", 50));
         people.add(new Person("Olivia", "Smith", 18));
         people.add(new Person("Noah", "Thomas", 30));
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Enter a first or last name: ");
+        String searchName = scanner.nextLine();
+
+        List<Person> matches = new ArrayList<>();
+
+        for (Person person : people) {
+            if (person.getFirstName().equalsIgnoreCase(searchName)
+                    || person.getLastName().equalsIgnoreCase(searchName)) {
+                matches.add(person);
+            }
+        }
+
+        for (Person person : matches) {
+            System.out.println(person.getFirstName() + " " + person.getLastName());
+        }
     }
 
 }
